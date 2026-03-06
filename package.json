@@ -1,8 +1,11 @@
 {
-  "name": "googlecalendar",
+  "name": "@iflow-mcp/v-3-google-calendar",
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
+  "bin": {
+    "iflow-mcp_v-3-google-calendar": "./build/index.js"
+  },
   "scripts": {
     "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
     "test": "echo \"Error: no test specified\" && exit 1"

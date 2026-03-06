@@ -396,7 +396,8 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
 // Start the server
 async function main() {
     try {
-      // Check for required environment variables
+      // Check for required environment variables (skip in test mode)
+      const isTestMode = process.env.MCP_TEST_MODE === 'true';
       const requiredEnvVars = [
         'GOOGLE_CLIENT_ID',
         'GOOGLE_CLIENT_SECRET',
@@ -405,17 +406,21 @@ async function main() {
       ];
   
       const missingVars = requiredEnvVars.filter(varName => !process.env[varName]);
-      if (missingVars.length > 0) {
+      if (missingVars.length > 0 && !isTestMode) {
         console.error(`Missing required environment variables: ${missingVars.join(', ')}`);
         process.exit(1);
       }
   
-      console.error("Starting server with env vars:", {
-        clientId: process.env.GOOGLE_CLIENT_ID?.substring(0, 5) + '...',
-        clientSecret: process.env.GOOGLE_CLIENT_SECRET?.substring(0, 5) + '...',
-        redirectUri: process.env.GOOGLE_REDIRECT_URI,
-        hasRefreshToken: !!process.env.GOOGLE_REFRESH_TOKEN
-      });
+      if (isTestMode) {
+        console.error("Running in test mode - skipping environment variable validation");
+      } else {
+        console.error("Starting server with env vars:", {
+          clientId: process.env.GOOGLE_CLIENT_ID?.substring(0, 5) + '...',
+          clientSecret: process.env.GOOGLE_CLIENT_SECRET?.substring(0, 5) + '...',
+          redirectUri: process.env.GOOGLE_REDIRECT_URI,
+          hasRefreshToken: !!process.env.GOOGLE_REFRESH_TOKEN
+        });
+      }
   
       const transport = new StdioServerTransport();
       console.error("Created transport");
